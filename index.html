@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nureon:Doc | Secure Offline-First Digital Vault</title>
+    <meta name="description" content="Nureon:Doc is a highly secure, offline-first digital vault that allows you to safely store important documents, warranty cards, invoices, IDs, and certificates.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b1120;
+            --text-color: #f8fafc;
+            --primary: #10b981; /* Emerald */
+            --primary-glow: rgba(16, 185, 129, 0.5);
+            --secondary: #3b82f6; /* Blue */
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Abstract Background Elements */
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+        .glow-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(16, 185, 129, 0.15);
+            top: -100px;
+            left: -100px;
+        }
+        .glow-2 {
+            width: 600px;
+            height: 600px;
+            background: rgba(59, 130, 246, 0.15);
+            bottom: -200px;
+            right: -100px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(30px, -30px); }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 17, 32, 0.7);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 5% 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease forwards 0.2s;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: popIn 1s ease forwards 0.4s;
+        }
+
+        .shield-container {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shield-container svg {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 0 20px var(--primary-glow));
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+            color: #64748b;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+                gap: 50px;
+            }
+            .hero-content h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <nav>
+        <a href="#" class="logo">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            Nureon:Doc
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="https://github.com/Jatin-pardeshi/Nureon-Privacy_Policy-" target="_blank">Privacy</a>
+        </div>
+        <a href="https://aptoide.com" target="_blank" class="btn">Get on Aptoide</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Secure Your <br><span>Digital Life.</span></h1>
+            <p>The ultimate offline-first digital vault. Store your IDs, warranty cards, and sensitive documents with military-grade AES-256 encryption. Never miss an expiry date again.</p>
+            <a href="https://aptoide.com" target="_blank" class="btn" style="font-size: 1.1rem; padding: 15px 35px;">Download APK</a>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="shield-container">
+                <!-- Shield with Checkmark SVG -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#10b981" />
+                            <stop offset="100%" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title">Why Choose Nureon:Doc?</h2>
+        <div class="features-grid">
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+                <h3>AES-256 Encryption</h3>
+                <p>Your data is encrypted locally using the Android Keystore system. It is unreadable by anyone but you.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                </div>
+                <h3>Offline-First</h3>
+                <p>Zero internet required. Extract text using local ML Kit OCR and store everything locally by default.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 10V6a2 2 0 00-2-2H4a2 2 0 00-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4a2 2 0 002 2h16a2 2 0 002-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-7-4.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM5 19v-2h14v2H5zm0-4V7h14v8H5z"/></svg>
+                </div>
+                <h3>Smart Reminders</h3>
+                <p>Never let a warranty or ID expire. Nureon:Doc sends automatic notifications right before expiration dates.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Fingerprint icon -->
+                    <svg viewBox="0 0 24 24"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.89-1.24-2.01-2.2-3.35-2.89-2.81-1.43-6.38-1.43-9.14 0-1.34.69-2.46 1.65-3.35 2.89-.13.18-.32.24-.52.24h-.22zM9.74 20.31c-.13 0-.27-.05-.37-.15-.2-.2-.2-.51 0-.71.74-.74 1.15-1.72 1.15-2.77s-.41-2.03-1.15-2.77c-.2-.2-.2-.51 0-.71.2-.2.51-.2.71 0 .93.93 1.44 2.17 1.44 3.48s-.51 2.55-1.44 3.48c-.1.1-.23.15-.34.15zM12 21.31c-.13 0-.27-.05-.37-.15-.2-.2-.2-.51 0-.71 1.27-1.27 1.97-2.96 1.97-4.77s-.7-3.5-1.97-4.77c-.2-.2-.2-.51 0-.71.2-.2.51-.2.71 0 1.46 1.46 2.26 3.4 2.26 5.48s-.8 4.02-2.26 5.48c-.1.1-.23.15-.34.15zM14.26 22.31c-.13 0-.27-.05-.37-.15-.2-.2-.2-.51 0-.71 1.8-1.8 2.79-4.19 2.79-6.77s-.99-4.97-2.79-6.77c-.2-.2-.2-.51 0-.71.2-.2.51-.2.71 0 1.99 1.99 3.08 4.64 3.08 7.48s-1.09 5.49-3.08 7.48c-.1.1-.23.15-.34.15zM16.51 23.31c-.13 0-.27-.05-.37-.15-.2-.2-.2-.51 0-.71 2.33-2.33 3.61-5.43 3.61-8.77s-1.28-6.44-3.61-8.77c-.2-.2-.2-.51 0-.71.2-.2.51-.2.71 0 2.52 2.52 3.91 5.87 3.91 9.48s-1.39 6.96-3.91 9.48c-.1.1-.23.15-.34.15zM7.49 23.31c-.11 0-.24-.05-.34-.15-2.52-2.52-3.91-5.87-3.91-9.48s1.39-6.96 3.91-9.48c.2-.2.51-.2.71 0 .2.2.2.51 0 .71-2.33 2.33-3.61 5.43-3.61 8.77s1.28 6.44 3.61 8.77c.2.2.2.51 0 .71-.1.1-.24.15-.37.15zM5.24 22.31c-.11 0-.24-.05-.34-.15-1.99-1.99-3.08-4.64-3.08-7.48s1.09-5.49 3.08-7.48c.2-.2.51-.2.71 0 .2.2.2.51 0 .71-1.8 1.8-2.79 4.19-2.79 6.77s.99 4.97 2.79 6.77c.2.2.2.51 0 .71-.1.1-.24.15-.37.15zM2.99 21.31c-.11 0-.24-.05-.34-.15-1.46-1.46-2.26-3.4-2.26-5.48s.8-4.02 2.26-5.48c.2-.2.51-.2.71 0 .2.2.2.51 0 .71-1.27 1.27-1.97 2.96-1.97 4.77s.7 3.5 1.97 4.77c.2.2.2.51 0 .71-.1.1-.24.15-.37.15z"/></svg>
+                </div>
+                <h3>Biometric Gatekeeping</h3>
+                <p>Lock the app and secure individual documents using your device's native fingerprint or face scanner.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Nureon:Doc. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Designed for maximum privacy and local security.</p>
+    </footer>
+
+    <!-- Scroll Animations JS -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card').forEach((el, index) => {
+            // Stagger animations
+            el.style.transitionDelay = `${index * 0.15}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
